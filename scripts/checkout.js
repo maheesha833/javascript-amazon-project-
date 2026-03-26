@@ -30,7 +30,10 @@ deliveryOptions.forEach((option) => {
   }
 });
 
+
 const today = dayjs();
+if (!deliveryOption) return;
+
 const deliveryDate = today.add(
   deliveryOption.deliveryDays,
   'days'
@@ -72,11 +75,11 @@ cartSummaryHTML +=
           </div>
         </div>
 
-        <div class="delivery-options">
+        <div class="delivery-option">
           <div class="delivery-options-title">
             Choose a delivery option:
           </div>
-          ${deliveryOptionHTML(matchingProduct, cartItem)}
+          ${deliveryOptionsHTML(matchingProduct, cartItem)}
         </div>
       </div>
     </div>`;
