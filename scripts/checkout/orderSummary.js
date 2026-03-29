@@ -1,8 +1,8 @@
 import {cart, removeFromCart, updateDeliveryOption } from '../../data/cart.js';
-import { products } from '../../data/products.js';
+import {products, getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 
 const today = dayjs();
 const deliveryDate = today.add(7, 'days');
@@ -12,25 +12,14 @@ export function renderOrderSummary(){
 
     let cartSummaryHTML = '';
     cart.forEach((cartItem) => {
-
-
     const productId= cartItem.productId;
-    let matchingProduct;
-    products.forEach((product) => {
-      if (product.id === productId){
-        matchingProduct = product;
-      }
-    });
+    
+    const matchingProduct = getProduct(productId);
+    
 
     const deliveryOptionId = cartItem.deliveryOptionId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId){
-        deliveryOption = option;
-      }
-    });
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
 
     const today = dayjs();
@@ -77,7 +66,7 @@ export function renderOrderSummary(){
               </div>
             </div>
 
-            <div class="delivery-option">
+          <div class="delivery-options">
               <div class="delivery-options-title">
                 Choose a delivery option:
               </div>
@@ -112,7 +101,7 @@ export function renderOrderSummary(){
 
     html +=
 
-    `<div class="delivery-option"
+    `<div class="delivery-option js-delivery-option"
     data-product-id="${matchingProduct.id}"
     data-delivery-option-id="${deliveryOption.id}">
               <input type="radio"
@@ -127,7 +116,7 @@ export function renderOrderSummary(){
                     ${priceString} shipping
                   </div>
                 </div>
-              </div>`
+              </div>`;
     });
     return html;
     }
