@@ -52,6 +52,10 @@ class Clothing extends Product{
       </a>`;
     }
 }
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());*/
 
 const tshirt = new Clothing({
     id: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
