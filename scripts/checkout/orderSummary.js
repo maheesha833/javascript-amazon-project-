@@ -18,9 +18,9 @@ export function renderOrderSummary(){
       
       const deliveryOption = getDeliveryOption(deliveryOptionId);
 
-      
       const today = dayjs();
-      const deliveryDate = today.add(deliveryOption.days, 'days').format('dddd, MMMM D');
+      const days = deliveryOption.days || deliveryOption.deliveryDays || 0;
+      const deliveryDate = today.add(days, 'days').format('dddd, MMMM D');
 
       cartSummaryHTML +=`
       <div class="cart-item-container 
@@ -78,7 +78,8 @@ export function renderOrderSummary(){
       deliveryOptions.forEach((deliveryOption) => {
 
         const today = dayjs();
-        const deliveryDate = today.add(deliveryOption.days, 'days').format('dddd, MMMM D');
+      const days = deliveryOption.days || deliveryOption.deliveryDays || 0;
+      const deliveryDate = today.add(days, 'days').format('dddd, MMMM D');
 
         const price = deliveryOption.priceCents === 0
         ? 'FREE' 
